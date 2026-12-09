@@ -137,30 +137,27 @@ export default function Home() {
         </section>
 
         <section className={styles.enquiry} aria-labelledby="admission-title">
-          <div className={styles.admissionGrid}>
+          <div className="container section">
             <div className={styles.admissionIntro}>
-              <div className={styles.admissionCopy}>
-                <p className="eyebrow">{admission.eyebrow}</p>
-                <h2 id="admission-title">
-                  {admission.titlePrefix}{" "}
-                  <span className={styles.admissionHighlight}>{admission.titleHighlight}</span>
-                </h2>
-                <p className={styles.admissionDescription}>{admission.description}</p>
-              </div>
-              <ul className={styles.admissionHighlights} aria-label="Civil Judge programme highlights">
-                {admission.highlights.map((item) => (
-                  <li key={item}><span>{item}</span></li>
-                ))}
-              </ul>
-              <EnquiryForm />
+              <p className="eyebrow">{admission.eyebrow}</p>
+              <h2 id="admission-title">
+                {admission.titlePrefix}{" "}
+                <span className={styles.admissionHighlight}>{admission.titleHighlight}</span>
+              </h2>
+              <p>{admission.description}</p>
             </div>
-            <div className={styles.admissionPhoto}>
-              <Image
-                src="/images/brand/justice-statue.svg"
-                alt="Bronze Lady Justice holding scales and a sword"
-                fill
-                sizes="(max-width: 959px) 100vw, 50vw"
-              />
+            <div className={styles.admissionGrid}>
+              <div className={styles.admissionForm}>
+                <EnquiryForm />
+              </div>
+              <div className={styles.admissionPhoto}>
+                <Image
+                  src="/images/brand/justice-statue.svg"
+                  alt="Bronze Lady Justice holding scales and a sword"
+                  fill
+                  sizes="(max-width: 959px) 92vw, (max-width: 1380px) 46vw, 630px"
+                />
+              </div>
             </div>
           </div>
         </section>

@@ -236,51 +236,36 @@
 .closing .callLine { font-size: 14px; }
 .callLine a { white-space: nowrap; text-underline-offset: .18em; }
 
-.enquiry { background: var(--black); color: var(--white); }
+.enquiry { background: var(--white); }
+.admissionIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(.7rem, 1.3vw, 1.05rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
+  text-align: center;
+}
+.admissionIntro h2 { text-wrap: pretty; }
+.admissionIntro > p:last-child { max-width: 68ch; }
+.admissionHighlight { color: var(--red); }
 .admissionGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
+  border-radius: var(--card-radius);
+  overflow: clip;
 }
-.admissionIntro {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(.95rem, 1.8vw, 1.35rem);
-  padding-block: var(--section-space);
-  padding-inline: var(--gutter) max(var(--gutter), var(--safe-right));
+.admissionForm {
+  background: var(--black);
+  padding: clamp(1.1rem, 3vw, 2.75rem);
 }
-.admissionCopy { display: flex; flex-direction: column; gap: clamp(.7rem, 1.3vw, 1.05rem); }
-.admissionIntro h2 { text-wrap: pretty; }
-.admissionCopy > :first-child { color: var(--white); }
-.admissionCopy > :first-child::before { background: var(--red); }
-.admissionHighlight { color: var(--white); }
-.admissionDescription { max-width: 45ch; }
+.admissionForm > section { border-top: 0; padding-top: 0; }
 .admissionPhoto {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
 }
 .admissionPhoto img { object-fit: cover; object-position: 55% center; }
-.admissionHighlights {
-  display: grid;
-  grid-template-columns: minmax(0, 1.14fr) minmax(0, .78fr) minmax(0, 1.08fr);
-  list-style: none;
-  margin: 0;
-  padding: clamp(.9rem, 1.45vw, 1.2rem) clamp(.25rem, .6vw, .55rem);
-  background: var(--white);
-  border: 1px solid var(--red);
-  border-radius: var(--card-radius);
-}
-.admissionHighlights li {
-  display: flex;
-  align-items: center;
-  padding-inline: clamp(.45rem, 1.2vw, 1.1rem);
-  color: var(--red);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-.admissionHighlights li + li { border-left: 1px solid var(--line); }
 
 @media (min-width: 960px) {
   .heroGrid { min-block-size: max(31rem, calc(100svh - 10.5rem)); }
@@ -320,10 +305,6 @@
   .closing { padding: clamp(1.65rem, 3.5vw, 3.2rem); }
 
   .admissionGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .admissionIntro {
-    padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2)) clamp(1.5rem, 3.4vw, 3rem);
-    padding-block: clamp(2.5rem, 5vw, 4rem);
-  }
   .admissionPhoto { aspect-ratio: auto; }
 }
 
@@ -392,8 +373,6 @@
 }
 
 @media (max-width: 380px) {
-  .admissionHighlights { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .admissionHighlights li { padding-inline: .3rem; }
   .mentor { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .mentorPhoto { width: 66%; margin-inline: auto; }
   .mentorBio { padding: .8rem; }

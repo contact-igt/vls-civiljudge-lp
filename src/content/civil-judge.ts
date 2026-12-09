@@ -143,9 +143,4 @@ export const admission = {
   titlePrefix: "Take the Next Step in Your",
   titleHighlight: "Civil Judge Preparation",
   description: "Get details about Tamil Nadu Civil Judge coaching, upcoming batches, fees and class options at VLS Law Academy.",
-  highlights: [
-    "Prelims, Mains & Viva Voce",
-    "Academic Guidance",
-    "Online & Chennai Classes",
-  ],
 };
