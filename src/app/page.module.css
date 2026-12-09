@@ -67,7 +67,7 @@
 }
 .hours li > span { font-size: 14px; font-weight: 500; }
 
-.programme, .revision, .faq { background: var(--blush); }
+.programme, .revision, .faq { background: var(--white); }
 .programme h2 { margin-bottom: clamp(1.05rem, 2.5vw, 1.9rem); text-align: center; }
 .stageGrid, .mentorGrid { display: grid; gap: clamp(.65rem, 2vw, 1.5rem); }
 .stageGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -80,7 +80,7 @@
   gap: clamp(.55rem, 1.25vw, 1rem);
   padding: clamp(.95rem, 2vw, 1.55rem);
   background: var(--white);
-  border: 1px solid var(--line);
+  border: 1px solid var(--red);
   transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
 .stage svg, .topic svg { width: clamp(1.45rem, 2.65vw, 2.05rem); flex: none; color: var(--red); }
@@ -89,7 +89,7 @@
 .stage:nth-child(3) { animation-delay: .12s; }
 
 .stage p, .topic p, .mentor p { margin-top: .5rem; font-size: 16px; line-height: 1.5; }
-.stage p, .topic p, .mentor p { color: var(--muted); }
+.stage p, .topic p { color: var(--muted); }
 .stage :is(svg, .stageHours, p) { transition: color .2s ease; }
 
 @media (hover: hover) and (pointer: fine) {
@@ -130,7 +130,7 @@
   gap: clamp(.85rem, 2.35vw, 2rem);
   align-items: center;
   border: 1px solid var(--line);
-  background: var(--tint);
+  background: var(--mentor-grey);
 }
 .example blockquote { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
 .example blockquote::before {
@@ -142,7 +142,7 @@
 }
 
 .example ol { display: grid; gap: .65rem; list-style: none; margin: 0; padding: 0; }
-.example li { padding: clamp(.75rem, 1.5vw, 1.15rem); background: var(--white); border-radius: var(--radius); }
+.example li { padding: clamp(.75rem, 1.5vw, 1.15rem); background: var(--white); border: 1px solid var(--red); border-radius: var(--radius); }
 .example h3 { color: var(--red); font-size: 16px; }
 .example li p { font-size: 16px; margin-top: .22rem; color: var(--muted); line-height: 1.5; }
 
@@ -169,7 +169,7 @@
   grid-template-columns: minmax(115px, .57fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(.65rem, 1.5vw, 1.3rem);
-  background: var(--tint);
+  background: var(--mentor-grey);
   border: 1px solid var(--line);
   overflow: hidden;
 }
@@ -236,33 +236,39 @@
 .closing .callLine { font-size: 14px; }
 .callLine a { white-space: nowrap; text-underline-offset: .18em; }
 
-.enquiry { background: var(--white); }
+.enquiry { background: var(--black); color: var(--white); }
 .admissionGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
-  gap: clamp(1.7rem, 5vw, 4.5rem);
 }
-.admissionIntro { display: flex; flex-direction: column; gap: clamp(.95rem, 1.8vw, 1.35rem); }
+.admissionIntro {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.95rem, 1.8vw, 1.35rem);
+  padding-block: var(--section-space);
+  padding-inline: var(--gutter) max(var(--gutter), var(--safe-right));
+}
 .admissionCopy { display: flex; flex-direction: column; gap: clamp(.7rem, 1.3vw, 1.05rem); }
 .admissionIntro h2 { text-wrap: pretty; }
-.admissionHighlight { color: var(--red); }
-.admissionDescription { color: var(--muted); max-width: 45ch; }
+.admissionCopy > :first-child { color: var(--white); }
+.admissionCopy > :first-child::before { background: var(--red); }
+.admissionHighlight { color: var(--white); }
+.admissionDescription { max-width: 45ch; }
 .admissionPhoto {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: var(--card-radius);
 }
-.admissionPhoto img { object-fit: cover; object-position: 36% 20%; }
+.admissionPhoto img { object-fit: cover; object-position: 55% center; }
 .admissionHighlights {
   display: grid;
   grid-template-columns: minmax(0, 1.14fr) minmax(0, .78fr) minmax(0, 1.08fr);
   list-style: none;
   margin: 0;
   padding: clamp(.9rem, 1.45vw, 1.2rem) clamp(.25rem, .6vw, .55rem);
-  background: var(--tint);
-  border: 1px solid var(--line);
+  background: var(--white);
+  border: 1px solid var(--red);
   border-radius: var(--card-radius);
 }
 .admissionHighlights li {
@@ -281,7 +287,7 @@
   .heroActions { margin-top: 1.75rem; }
   .heroActions a { min-height: 50px; }
 
-  .programmeInner, .teachingGrid, .revisionGrid, .mentors, .faqGrid, .admissionGrid {
+  .programmeInner, .teachingGrid, .revisionGrid, .mentors, .faqGrid {
     min-block-size: 100svh;
     align-content: center;
     padding-block: clamp(3rem, 7svh, 6rem);
@@ -313,22 +319,17 @@
   .faqItem p { max-width: 62ch; font-size: 1rem; }
   .closing { padding: clamp(1.65rem, 3.5vw, 3.2rem); }
 
-  .admissionGrid { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
+  .admissionGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admissionIntro {
-    justify-content: space-between;
-    padding-block: clamp(.5rem, 1.25vw, 1.1rem);
+    padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2)) clamp(1.5rem, 3.4vw, 3rem);
+    padding-block: clamp(2.5rem, 5vw, 4rem);
   }
-  .admissionPhoto {
-    flex: 1;
-    min-block-size: clamp(13rem, 20vw, 19.5rem);
-    aspect-ratio: auto;
-  }
+  .admissionPhoto { aspect-ratio: auto; }
 }
 
 @media (max-width: 959px) {
   .stage { display: block; }
   .stage svg { margin-bottom: .35rem; }
-  .admissionGrid { max-width: 690px; }
 }
 
 @media (max-width: 820px) {
@@ -391,6 +392,8 @@
 }
 
 @media (max-width: 380px) {
+  .admissionHighlights { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .admissionHighlights li { padding-inline: .3rem; }
   .mentor { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .mentorPhoto { width: 66%; margin-inline: auto; }
   .mentorBio { padding: .8rem; }

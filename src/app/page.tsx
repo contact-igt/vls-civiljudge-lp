@@ -137,8 +137,8 @@ export default function Home() {
         </section>
 
         <section className={styles.enquiry} aria-labelledby="admission-title">
-          <div className={`container section ${styles.admissionGrid}`}>
-            <div className={styles.admissionIntro} data-reveal>
+          <div className={styles.admissionGrid}>
+            <div className={styles.admissionIntro}>
               <div className={styles.admissionCopy}>
                 <p className="eyebrow">{admission.eyebrow}</p>
                 <h2 id="admission-title">
@@ -147,21 +147,21 @@ export default function Home() {
                 </h2>
                 <p className={styles.admissionDescription}>{admission.description}</p>
               </div>
-              <div className={styles.admissionPhoto}>
-                <Image
-                  src="/images/gallery/session-9237.webp"
-                  alt="A VLS Law Academy instructor leading a classroom discussion with aspirants"
-                  fill
-                  sizes="(max-width: 959px) 88vw, (max-width: 1350px) 42vw, 550px"
-                />
-              </div>
               <ul className={styles.admissionHighlights} aria-label="Civil Judge programme highlights">
                 {admission.highlights.map((item) => (
                   <li key={item}><span>{item}</span></li>
                 ))}
               </ul>
+              <EnquiryForm />
             </div>
-            <EnquiryForm />
+            <div className={styles.admissionPhoto}>
+              <Image
+                src="/images/brand/justice-statue.svg"
+                alt="Bronze Lady Justice holding scales and a sword"
+                fill
+                sizes="(max-width: 959px) 100vw, 50vw"
+              />
+            </div>
           </div>
         </section>
       </main>
