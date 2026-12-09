@@ -71,10 +71,13 @@ export default function Home() {
               <p>{teaching.introduction}</p>
             </div>
             <div className={styles.teachingPhoto} data-reveal>
-              <Image src="/images/brand/gavel.webp" alt="A gavel on a courtroom desk" fill sizes="(max-width: 700px) 88vw, (max-width: 1200px) 37vw, 455px" />
+              <Image src="/images/brand/gavel.webp" alt="A gavel on a courtroom desk" fill sizes="(max-width: 700px) 88vw, (max-width: 1380px) 34vw, 455px" />
             </div>
             <div className={styles.example} data-reveal>
-              <blockquote>{teaching.question}</blockquote>
+              <blockquote>
+                <span className={styles.quoteMark} aria-hidden="true" />
+                {teaching.question}
+              </blockquote>
               <ol>{teaching.steps.map(({ title, description }) => (
                 <li key={title}><h3>{title}</h3><p>{description}</p></li>
               ))}</ol>

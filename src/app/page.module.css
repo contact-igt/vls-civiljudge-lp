@@ -99,20 +99,21 @@
 
 .teachingGrid {
   display: grid;
-  grid-template-columns: minmax(0, .68fr) minmax(0, 1.12fr);
+  grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
   grid-template-rows: auto auto;
-  column-gap: clamp(1.1rem, 3vw, 2.75rem);
-  row-gap: .95rem;
+  column-gap: clamp(1.1rem, 2.75vw, 2.5rem);
+  row-gap: clamp(1rem, 2vw, 1.75rem);
 }
-.teachingIntro { grid-column: 2; }
-.teachingIntro p { margin-top: .55rem; color: var(--muted); max-width: 66ch; }
+.teachingIntro { grid-column: 2; grid-row: 1; }
+.teachingIntro p { margin-top: clamp(.65rem, 1.25vw, 1rem); color: var(--muted); max-width: 72ch; }
 .teachingPhoto {
   grid-column: 1;
   grid-row: 1 / 3;
   position: relative;
   align-self: start;
-  aspect-ratio: 1.31;
-  min-height: 240px;
+  width: 100%;
+  aspect-ratio: 1.08;
+  min-height: 250px;
   overflow: hidden;
   border-radius: var(--card-radius);
   background: var(--ink);
@@ -123,28 +124,42 @@
   grid-column: 1 / -1;
   grid-row: 2;
   z-index: 1;
-  margin-inline-start: clamp(2rem, 11vw, 12rem);
-  padding: clamp(1rem, 2.5vw, 2rem);
+  margin-inline-start: 10.5%;
+  padding: clamp(1.15rem, 3vw, 2.75rem);
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  gap: clamp(.85rem, 2.35vw, 2rem);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(1.25rem, 3.1vw, 3rem);
   align-items: center;
   border: 1px solid var(--line);
   background: var(--mentor-grey);
 }
 .example blockquote { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
-.example blockquote::before {
-  display: block;
-  height: 2.4rem;
+.quoteMark {
+  display: flex;
+  align-items: center;
+  gap: clamp(.65rem, 1.5vw, 1.25rem);
+  margin-bottom: clamp(.55rem, 1.2vw, .9rem);
+}
+.quoteMark::before {
   content: "“";
   color: var(--red);
-  font: 400 3rem/1 var(--font-anton), sans-serif;
+  font: 400 3rem/.85 var(--font-anton), sans-serif;
+}
+.quoteMark::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--red);
 }
 
-.example ol { display: grid; gap: .65rem; list-style: none; margin: 0; padding: 0; }
-.example li { padding: clamp(.75rem, 1.5vw, 1.15rem); background: var(--white); border: 1px solid var(--red); border-radius: var(--radius); }
+.example ol { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
+.example li { padding: clamp(.85rem, 1.5vw, 1.2rem) clamp(.9rem, 1.8vw, 1.45rem); background: var(--white); border: 1px solid var(--red); border-radius: var(--card-radius); }
 .example h3 { color: var(--red); font-size: 16px; }
 .example li p { font-size: 16px; margin-top: .22rem; color: var(--muted); line-height: 1.5; }
+
+@media (701px <= width <= 900px) {
+  .example { margin-inline-start: 7%; }
+}
 
 .revisionGrid {
   display: grid;
@@ -272,7 +287,7 @@
   .heroActions { margin-top: 1.75rem; }
   .heroActions a { min-height: 50px; }
 
-  .programmeInner, .teachingGrid, .revisionGrid, .mentors, .faqGrid {
+  .programmeInner, .revisionGrid, .mentors, .faqGrid {
     min-block-size: 100svh;
     align-content: center;
     padding-block: clamp(3rem, 7svh, 6rem);
@@ -287,10 +302,6 @@
     padding: clamp(1.4rem, 2.7vw, 2.65rem);
   }
   .stage svg, .topic svg { width: clamp(2rem, 3.2vw, 2.9rem); }
-
-  .teachingGrid { row-gap: clamp(1.2rem, 3svh, 2.1rem); }
-  .teachingPhoto { aspect-ratio: 1.06; }
-  .example { padding: clamp(1.75rem, 3.3vw, 3.1rem); }
 
   .mentor {
     grid-template-columns: minmax(0, 1fr) minmax(0, .98fr);
@@ -342,7 +353,7 @@
   .stageGrid, .teachingGrid, .example, .revisionGrid, .faqGrid { grid-template-columns: minmax(0, 1fr); }
   .stage { display: flex; }
   .stage svg { margin-top: .1rem; }
-  .teachingIntro { grid-column: auto; }
+  .teachingIntro { grid-column: auto; grid-row: auto; }
   .teachingIntro h2, .mentors h2 { text-align: center; }
   .teachingPhoto { grid-column: auto; grid-row: auto; min-height: 0; aspect-ratio: 2; }
   .example { grid-column: auto; grid-row: auto; margin-inline-start: 0; }
