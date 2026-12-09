@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { site } from "../content/civil-judge";
+import { Icon } from "./icons";
 import styles from "./site-chrome.module.css";
 
 export function PhoneLinks() {
@@ -16,24 +17,34 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.footerInner}`}>
-        <div className={styles.footerBrand}>
+        <section className={styles.footerBrand} aria-label="Academy">
           <Image src="/images/brand/logo.png" alt="" width={78} height={78} />
-          <div>
-            <strong>{site.name}</strong>
-            <address>{site.address}</address>
-          </div>
-        </div>
-        <div className={styles.footerLinks}>
-          <nav aria-label="Academy links">
-            <ul>{site.footer.map(({ label, href }) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
-          </nav>
-
-        </div>
-        <p className={styles.footerPhones}><PhoneLinks /></p>
+          <h2>{site.name}</h2>
+        </section>
+        <nav aria-labelledby="footer-explore">
+          <h2 id="footer-explore">Explore</h2>
+          <ul>{site.footer.map(({ label, href }) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+        </nav>
+        <nav aria-labelledby="footer-social">
+          <h2 id="footer-social">Follow us on</h2>
+          <ul className={styles.footerSocial}>
+            {site.social.map(({ icon, label, href }) => <li key={icon}><a href={href}><Icon name={icon} />{label}</a></li>)}
+          </ul>
+        </nav>
+        <section aria-labelledby="footer-contact">
+          <h2 id="footer-contact">Contact Us</h2>
+          <address className={styles.footerContact}>
+            <div><Icon name="location" /><span>{site.address}</span></div>
+            <div><Icon name="phone" /><ul>{site.phones.map(({ label, href }) => <li key={href}><a href={href}>{label}</a></li>)}</ul></div>
+          </address>
+        </section>
       </div>
       <div className={`container ${styles.footerBottom}`}>
-        <p className={styles.footerCopyright}>{site.copyright}</p>
-        <a href={site.privacy}>Privacy Policy</a>
+        <p>{site.copyright}</p>
+        <nav className={styles.footerLegal} aria-label="Legal">
+          <a href={site.terms}>Terms</a>
+          <a href={site.privacy}>Privacy Policy</a>
+        </nav>
       </div>
     </footer>
   );

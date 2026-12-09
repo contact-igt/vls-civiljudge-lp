@@ -1,4 +1,5 @@
 const paths = {
+  location: <><path d="M20 10c0 6-8 11-8 11s-8-5-8-11a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
   phone: <path d="M8 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-3l-5-2-1.8 2.3A13 13 0 0 1 7.7 9.8L10 8z" />,
   whatsapp: <><path d="M20.4 3.6A9.4 9.4 0 0 0 5.6 15l-1.3 4.8 4.9-1.3A9.4 9.4 0 0 0 20.4 3.6Z" transform="translate(-.6 1.4)" /><path d="m9 8 1.1 2.3-.8.9c.7 1.6 1.8 2.7 3.4 3.3l.9-1 2.4 1.1c.2.9-.3 1.6-1.2 1.8-2.8.3-7.7-4-7.5-7.1.1-.7.8-1.4 1.7-1.3Z" fill="currentColor" stroke="none" /></>,
   youtube: <><rect x="2.5" y="5.5" width="19" height="13" rx="3" /><path d="m10 9 5 3-5 3z" /></>,

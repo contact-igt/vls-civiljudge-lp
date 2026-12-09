@@ -12,10 +12,10 @@
 .logo img { width: 72px; height: auto; }
 .headerCta { justify-self: end; }
 .desktopNav ul, .mobileMenu ul, .footer ul { list-style: none; padding: 0; }
-.desktopNav ul, .footer ul { display: flex; flex-wrap: wrap; gap: .5rem clamp(1rem, 2.5vw, 2.6rem); }
-.desktopNav a, .mobileMenu a, .footer a { text-decoration: none; font-weight: 400; }
+.desktopNav ul { display: flex; flex-wrap: wrap; gap: .5rem clamp(1rem, 2.5vw, 2.6rem); }
+.desktopNav a, .mobileMenu a { text-decoration: none; font-weight: 400; }
 .desktopNav a { color: var(--black); font-size: 17px; padding-block: .7rem; }
-.desktopNav a:hover, .mobileMenu a:hover, .footer a:hover { color: var(--red); text-decoration: underline; text-underline-offset: .25em; }
+.desktopNav a:hover, .mobileMenu a:hover { color: var(--red); text-decoration: underline; text-underline-offset: .25em; }
 
 .mobileMenu { display: none; }
 .mobileMenu summary {
@@ -38,39 +38,37 @@
 .footer { background: var(--footer); color: var(--black); }
 .footerInner {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) auto minmax(9.5rem, .4fr);
-  align-items: center;
-  gap: clamp(.75rem, 2.4vw, 2.2rem);
-  padding-block: clamp(1.4rem, 3vw, 2.45rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, .75fr) minmax(0, .85fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  padding-block: 75px 50px;
 }
-.footerBrand { display: flex; align-items: center; gap: .95rem; }
-.footerBrand img { flex: none; padding: .15rem; background: var(--white); border-radius: var(--radius); }
-.footerBrand strong { display: block; margin-bottom: .25rem; font-size: 18px; font-weight: 600; }
-.footer address { font-size: 1rem; font-style: normal; color: var(--black); max-width: 40ch; }
-.footerLinks { font-size: 1rem; }
-.footer ul { gap: .55rem clamp(.8rem, 1.4vw, 1.35rem); }
-.footer a { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: .26em; }
-.footer a:hover { color: var(--red); text-decoration-color: currentColor; }
+.footer h2 { margin-bottom: 30px; font-size: 18px; font-weight: 600; }
+.footerBrand img { margin-bottom: 15px; }
+.footerBrand h2 { margin: 0; }
+.footer a { text-decoration: none; }
+.footer a:hover { color: var(--red); }
 .footer a:focus-visible { outline-color: var(--red); }
-.footerPhones { border-left: 1px solid #c0c0c0; padding-left: clamp(.75rem, 1.8vw, 1.5rem); font-size: 1rem; }
-.footerPhones a { white-space: nowrap; }
+.footerInner nav li + li { margin-top: 20px; }
+.footerInner .footerSocial li + li { margin-top: 14px; }
+.footerSocial a, .footerContact > div { display: flex; align-items: flex-start; gap: 20px; }
+.footerInner svg { width: 18px; height: 18px; flex: none; margin-top: 3px; }
+.footerContact { font: normal 15px/1.5 var(--font-inter), sans-serif; }
+.footerContact > div + div { margin-top: 20px; }
+.footerContact li + li { margin-top: .25rem; }
+.footerContact a { white-space: nowrap; }
 .footerBottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: .5rem 1.5rem;
-  padding-block: 1rem clamp(1.1rem, 2vw, 1.5rem);
-  border-top: 1px solid #c0c0c0;
-  font-size: 1rem;
-  color: var(--black);
+  gap: 10px;
+  padding-block: 25px;
 }
-.footerCopyright { margin: 0; }
+.footerLegal { display: flex; flex-wrap: wrap; gap: 20px; }
 
-@media (max-width: 1050px) {
-  .footerInner { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
-  .footerBrand { grid-row: span 2; }
-  .footerPhones { border: 0; padding-left: 0; }
+@media (max-width: 991px) {
+  .footerInner { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 50px 30px; }
 }
 
 @media (max-width: 880px) {
@@ -78,8 +76,13 @@
   .mobileMenu { display: block; }
   .headerInner { grid-template-columns: 1fr auto auto; min-height: 70px; gap: .65rem; }
   .logo img { width: 61px; }
-  .footerInner { grid-template-columns: 1fr; gap: 1.25rem; }
-  .footerBrand { grid-row: auto; }
+}
+
+@media (max-width: 767px) {
+  .footerInner { grid-template-columns: minmax(0, 1fr); }
+  .footer h2 { margin-bottom: 15px; }
+  .footerBrand h2 { margin-bottom: 0; }
+  .footerBottom { flex-direction: column; align-items: flex-start; }
 }
 
 @media (max-width: 400px) {

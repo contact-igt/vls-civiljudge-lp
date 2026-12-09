@@ -19,8 +19,12 @@ export const site = {
     { label: "Home", href: academy },
     { label: "Courses", href: academy + "/courses" },
     { label: "Contact", href: academy + "/contact" },
-    { label: "Terms", href: academy + "/terms-and-conditions" },
   ],
+  social: [
+    { icon: "youtube", label: "YouTube", href: "https://www.youtube.com/@VLSLAWACADEMY" },
+    { icon: "instagram", label: "Instagram", href: "https://www.instagram.com/vlslawacademy/" },
+  ] as const,
+  terms: academy + "/terms-and-conditions",
   privacy: academy + "/privacy-policy",
   copyright: "© 2026 VLS Law Academy. All rights reserved.",
   cta: "Get batch details",

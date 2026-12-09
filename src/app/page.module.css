@@ -22,6 +22,16 @@
 .heroDescription { max-width: 52ch; font-size: 18px; }
 .heroActions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem .95rem; margin-top: 1.28rem; }
 
+.heroActions .batchButton, .closing .batchButton {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--red);
+}
+.heroActions .batchButton:hover, .closing .batchButton:hover {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: var(--deep-red);
+}
 .heroActions a:focus-visible, .closing a:focus-visible { outline-color: var(--white); }
 
 .secondary { border-color: var(--white); background: transparent; }
@@ -71,15 +81,21 @@
   padding: clamp(.95rem, 2vw, 1.55rem);
   background: var(--white);
   border: 1px solid var(--line);
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
 .stage svg, .topic svg { width: clamp(1.45rem, 2.65vw, 2.05rem); flex: none; color: var(--red); }
 .stageHours { color: var(--red); white-space: nowrap; }
-.stage:nth-child(2) { background: var(--deep-red); color: var(--white); border-color: var(--deep-red); animation-delay: .06s; }
-.stage:nth-child(2) :is(svg, .stageHours) { color: var(--rose); }
+.stage:nth-child(2) { animation-delay: .06s; }
 .stage:nth-child(3) { animation-delay: .12s; }
 
 .stage p, .topic p, .mentor p { margin-top: .5rem; font-size: 16px; line-height: 1.5; }
-.stage:not(:nth-child(2)) p, .topic p, .mentor p { color: var(--muted); }
+.stage p, .topic p, .mentor p { color: var(--muted); }
+.stage :is(svg, .stageHours, p) { transition: color .2s ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  .stage:hover { background: var(--red); border-color: var(--red); color: var(--white); }
+  .stage:hover :is(svg, .stageHours, p) { color: var(--white); }
+}
 
 .teachingGrid {
   display: grid;
@@ -212,7 +228,7 @@
   align-items: flex-start;
   padding: clamp(1rem, 2vw, 1.6rem);
   color: var(--white);
-  background: var(--deep-red);
+  background: var(--red);
 }
 .closing h2 { font-size: 24px; text-wrap: initial; }
 .closing p { margin-top: .5rem; font-size: 16px; line-height: 1.5; }

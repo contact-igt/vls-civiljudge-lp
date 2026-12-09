@@ -1,5 +1,5 @@
 .gallery {
-  background: var(--deep-red);
+  background: var(--white);
   display: grid;
   align-content: center;
   padding-block: clamp(1rem, 4.5svh, 3.5rem);
@@ -42,7 +42,7 @@
   border: 1px solid var(--white);
   border-radius: 9px;
   overflow: hidden;
-  background: var(--deep-red);
+  background: var(--white);
 }
 
 .photo img { object-fit: cover; }
@@ -61,7 +61,7 @@
   border-radius: var(--radius);
 }
 .motion svg { width: 1.2rem; }
-.motion:focus-visible { outline-color: var(--white); }
+.motion:focus-visible { outline-color: var(--red); }
 .frame:has(.motion[aria-pressed="true"]) .track { animation-play-state: paused; }
 
 @keyframes slide {
@@ -71,7 +71,7 @@
 @media (prefers-reduced-motion: reduce) {
   .track { animation: none; }
   .copy, .motion { display: none; }
-  .viewport { overflow-x: auto; scrollbar-color: var(--white) var(--deep-red); }
+  .viewport { overflow-x: auto; scrollbar-color: var(--deep-red) var(--white); }
 }
 
 @media (min-width: 960px) {

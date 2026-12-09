@@ -5,8 +5,7 @@ import styles from "./contact-rail.module.css";
 const channels = [
   { icon: "phone", label: `Call ${site.phones[0].label}`, href: site.phones[0].href },
   { icon: "whatsapp", label: `WhatsApp ${site.phones[0].label}`, href: "https://wa.me/919500207811" },
-  { icon: "youtube", label: "VLS Law Academy on YouTube", href: "https://www.youtube.com/@VLSLAWACADEMY" },
-  { icon: "instagram", label: "VLS Law Academy on Instagram", href: "https://www.instagram.com/vlslawacademy/" },
+  ...site.social.map(({ icon, label, href }) => ({ icon, label: `${site.name} on ${label}`, href })),
 ] as const;
 
 export function ContactRail() {
