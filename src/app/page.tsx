@@ -13,7 +13,7 @@ const stageIcons = ["write", "gavel", "people"] as const;
 const revisionIcons = ["book", "write", "layers"] as const;
 
 function BatchLink() {
-  return <a className={`button ${styles.goldButton}`} href="#enquiry">{site.cta}<span aria-hidden="true">↗</span></a>;
+  return <a className={`button ${styles.batchButton}`} href="#enquiry">{site.cta}<span aria-hidden="true">↗</span></a>;
 }
 
 export default function Home() {

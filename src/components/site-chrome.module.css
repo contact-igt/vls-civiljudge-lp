@@ -13,8 +13,8 @@
 .headerCta { justify-self: end; }
 .desktopNav ul, .mobileMenu ul, .footer ul { list-style: none; padding: 0; }
 .desktopNav ul, .footer ul { display: flex; flex-wrap: wrap; gap: .5rem clamp(1rem, 2.5vw, 2.6rem); }
-.desktopNav a, .mobileMenu a, .footer a { text-decoration: none; font-weight: 570; }
-.desktopNav a { font-size: .87rem; padding-block: .7rem; }
+.desktopNav a, .mobileMenu a, .footer a { text-decoration: none; font-weight: 400; }
+.desktopNav a { color: var(--black); font-size: 17px; padding-block: .7rem; }
 .desktopNav a:hover, .mobileMenu a:hover, .footer a:hover { color: var(--red); text-decoration: underline; text-underline-offset: .25em; }
 
 .mobileMenu { display: none; }
@@ -35,7 +35,7 @@
 .mobileMenu nav a { display: block; padding: .66rem .35rem; }
 .mobileMenu li + li { border-top: 1px solid var(--line); }
 
-.footer { background: var(--footer); color: var(--white); }
+.footer { background: var(--footer); color: var(--black); }
 .footerInner {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) auto minmax(9.5rem, .4fr);
@@ -45,14 +45,14 @@
 }
 .footerBrand { display: flex; align-items: center; gap: .95rem; }
 .footerBrand img { flex: none; padding: .15rem; background: var(--white); border-radius: var(--radius); }
-.footerBrand strong { display: block; margin-bottom: .25rem; }
-.footer address { font-size: .83rem; font-style: normal; color: #dedede; max-width: 40ch; }
-.footerLinks { font-size: .83rem; }
+.footerBrand strong { display: block; margin-bottom: .25rem; font-size: 18px; font-weight: 600; }
+.footer address { font-size: 1rem; font-style: normal; color: var(--black); max-width: 40ch; }
+.footerLinks { font-size: 1rem; }
 .footer ul { gap: .55rem clamp(.8rem, 1.4vw, 1.35rem); }
-.footer a { text-decoration: underline; text-decoration-color: #ffffff70; text-underline-offset: .26em; }
-.footer a:hover { color: var(--gold); text-decoration-color: currentColor; }
-.footer a:focus-visible { outline-color: var(--gold); }
-.footerPhones { border-left: 1px solid #ffffff45; padding-left: clamp(.75rem, 1.8vw, 1.5rem); font-size: .85rem; }
+.footer a { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: .26em; }
+.footer a:hover { color: var(--red); text-decoration-color: currentColor; }
+.footer a:focus-visible { outline-color: var(--red); }
+.footerPhones { border-left: 1px solid #c0c0c0; padding-left: clamp(.75rem, 1.8vw, 1.5rem); font-size: 1rem; }
 .footerPhones a { white-space: nowrap; }
 .footerBottom {
   display: flex;
@@ -61,9 +61,9 @@
   justify-content: space-between;
   gap: .5rem 1.5rem;
   padding-block: 1rem clamp(1.1rem, 2vw, 1.5rem);
-  border-top: 1px solid #ffffff24;
-  font-size: .83rem;
-  color: #dedede;
+  border-top: 1px solid #c0c0c0;
+  font-size: 1rem;
+  color: var(--black);
 }
 .footerCopyright { margin: 0; }
 

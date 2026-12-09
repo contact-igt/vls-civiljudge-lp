@@ -1,5 +1,5 @@
 .gallery {
-  background: var(--maroon);
+  background: var(--deep-red);
   display: grid;
   align-content: center;
   padding-block: clamp(1rem, 4.5svh, 3.5rem);
@@ -39,10 +39,10 @@
   flex: none;
   width: var(--photo-width);
   aspect-ratio: 16 / 9;
-  border: 1px solid #ffffff80;
+  border: 1px solid var(--white);
   border-radius: 9px;
   overflow: hidden;
-  background: var(--maroon);
+  background: var(--deep-red);
 }
 
 .photo img { object-fit: cover; }
@@ -56,7 +56,7 @@
   width: 38px;
   height: 38px;
   color: var(--white);
-  background: var(--maroon);
+  background: var(--deep-red);
   border: 1px solid var(--white);
   border-radius: var(--radius);
 }
@@ -71,7 +71,7 @@
 @media (prefers-reduced-motion: reduce) {
   .track { animation: none; }
   .copy, .motion { display: none; }
-  .viewport { overflow-x: auto; scrollbar-color: var(--gold) var(--maroon); }
+  .viewport { overflow-x: auto; scrollbar-color: var(--white) var(--deep-red); }
 }
 
 @media (min-width: 960px) {

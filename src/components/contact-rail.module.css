@@ -21,7 +21,4 @@
 .rail a:hover { filter: brightness(.85); }
 .rail a:focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 2px var(--white); }
 .rail svg { width: 57%; height: 57%; }
-.phone { background: var(--red); }
-.whatsapp { background: #16733a; }
-.youtube { background: #df0808; }
-.instagram { background: #b82871; }
+.phone, .whatsapp, .youtube, .instagram { background: var(--red); }
