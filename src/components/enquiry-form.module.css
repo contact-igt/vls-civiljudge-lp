@@ -72,8 +72,7 @@
 }
 .consent input { margin-top: .12em; }
 
-.availability { margin-top: .85rem; margin-bottom: .32rem; color: var(--white); font-size: 13px; }
-.submit { width: 100%; font-weight: 700; }
+.submit { width: 100%; margin-top: .85rem; font-weight: 700; }
 .submit:hover { color: var(--white); background: var(--submit-hover); }
 .feedback { margin-top: .55rem; padding: .6rem .75rem; background: var(--blush); color: var(--ink); font-size: 13px; }
 .privacy { font-size: 13px; color: var(--white); margin-top: .68rem; }

@@ -1,22 +1,35 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useRef, useState, type FormEvent } from "react";
 import { enquiry, site } from "../content/civil-judge";
+import {
+  attributionUrlLimit, callbackSlots, indianMobilePattern, professionalStatuses, trackingKeys, trackingValueLimit,
+} from "../lib/enquiry";
 import styles from "./enquiry-form.module.css";
 
-const statuses = ["Law student", "Law graduate", "Junior advocate", "Practising advocate", "Other"];
-const hours = ["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM", "7:00 PM"];
-const slots = hours.slice(0, -1).map((hour, index) => `${hour} – ${hours[index + 1]}`);
+function collectAttribution() {
+  const landingPage = new URL(window.location.href);
+  landingPage.hash = "";
+  const attribution: Record<string, string> = {};
+  for (const key of trackingKeys) {
+    const value = landingPage.searchParams.get(key)?.trim();
+    if (value && value.length <= trackingValueLimit) attribution[key] = value;
+  }
+  if (landingPage.href.length <= attributionUrlLimit) attribution.landingPage = landingPage.href;
+  if (document.referrer && document.referrer.length <= attributionUrlLimit) attribution.referrer = document.referrer;
+  return attribution;
+}
 
 type Feedback =
-  | { kind: "unavailable" | "pending" | "success" }
+  | { kind: "pending" | "duplicate" }
   | { kind: "error"; message: string };
 
 const feedbackText = {
-  unavailable: "Online enquiries are currently unavailable. Please call VLS Law Academy for batch details.",
   pending: "Sending your enquiry…",
-  success: enquiry.success,
+  duplicate: "An enquiry with these details is already on file. There’s no need to submit it again.",
 };
+const networkError = "We couldn’t confirm your enquiry. Please try again shortly.";
 
 function FormFeedback({ feedback }: { feedback: Feedback | null }) {
   return (
@@ -27,26 +40,70 @@ function FormFeedback({ feedback }: { feedback: Feedback | null }) {
 }
 
 export function EnquiryForm() {
+  const router = useRouter();
   const [wantsCall, setWantsCall] = useState(true);
   const [slot, setSlot] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const submission = useRef<"ready" | "pending" | "done">("ready");
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setFeedback({ kind: "unavailable" });
+    if (submission.current !== "ready") return;
+
+    const fields = new FormData(event.currentTarget);
+    const wantsAdvisorCall = fields.get("advisorCall") === "yes";
+    submission.current = "pending";
+    setFeedback({ kind: "pending" });
+
+    try {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(18_000),
+        body: JSON.stringify({
+          name: fields.get("fullName"),
+          phone: fields.get("mobile"),
+          email: fields.get("email"),
+          status: fields.get("professionalStatus"),
+          city: fields.get("city"),
+          wantsAdvisorCall,
+          preferredCallTime: wantsAdvisorCall ? fields.get("preferredTime") : "",
+          consent: fields.get("consent") === "on",
+          attribution: collectAttribution(),
+        }),
+      });
+      const result = await response.json();
+      if ((response.ok || response.status === 409) && result?.duplicate === true) {
+        submission.current = "done";
+        setFeedback({ kind: "duplicate" });
+      } else if (response.ok && result?.accepted === true) {
+        submission.current = "done";
+        router.replace("/thank-you");
+      } else {
+        setFeedback({ kind: "error", message: typeof result?.error === "string" ? result.error : networkError });
+      }
+    } catch {
+      setFeedback({ kind: "error", message: networkError });
+    } finally {
+      if (submission.current === "pending") submission.current = "ready";
+    }
   }
 
   return (
     <section id="enquiry" className={styles.panel} aria-labelledby="enquiry-title">
       <h2 id="enquiry-title">{enquiry.title}</h2>
       <p className={styles.intro}>{enquiry.description}</p>
-      <form method="dialog" onSubmit={submit} onChange={() => setFeedback(null)} aria-busy={feedback?.kind === "pending"}>
+      <form method="dialog" onSubmit={submit} onChange={() => {
+        if (submission.current === "pending") return;
+        submission.current = "ready";
+        setFeedback(null);
+      }} aria-busy={feedback?.kind === "pending"}>
         <div className={styles.fields}>
           <label className={styles.full}>Full name
             <input required name="fullName" autoComplete="name" pattern=".*\S.*" />
           </label>
           <label>Mobile number
-            <input required type="tel" name="mobile" autoComplete="tel" pattern="(?:\+91[\s\-]?)?[6-9](?:[\s\-]?[0-9]){9}" title="Enter a 10-digit Indian mobile number, optionally starting with +91." />
+            <input required type="tel" name="mobile" autoComplete="tel" pattern={indianMobilePattern} title="Enter a 10-digit Indian mobile number, optionally starting with +91." />
           </label>
           <label>Email address
             <input required type="email" name="email" autoComplete="email" />
@@ -54,7 +111,7 @@ export function EnquiryForm() {
           <label className={styles.profileField}>Professional status
             <select name="professionalStatus" defaultValue="" required>
               <option value="" disabled>Select your status</option>
-              {statuses.map((status) => <option key={status}>{status}</option>)}
+              {professionalStatuses.map((status) => <option key={status}>{status}</option>)}
             </select>
           </label>
           <label className={styles.profileField}>City
@@ -78,7 +135,7 @@ export function EnquiryForm() {
           <fieldset className={styles.group}>
             <legend>Preferred time to call <span>(required)</span></legend>
             <div className={styles.timeOptions}>
-              {slots.map((time) => (
+              {callbackSlots.map((time) => (
                 <label className={styles.choice} key={time}>
                   <input required type="radio" name="preferredTime" value={time} checked={slot === time} onChange={() => setSlot(time)} />
                   {time}
@@ -91,8 +148,7 @@ export function EnquiryForm() {
           <input type="checkbox" name="consent" required />
           I agree that VLS Law Academy may contact me about this course.
         </label>
-        <p className={styles.availability} id="availability">Online submission is currently unavailable.</p>
-        <button className={`button ${styles.submit}`} type="submit" disabled={feedback?.kind === "pending"} aria-describedby="availability">
+        <button className={`button ${styles.submit}`} type="submit" disabled={feedback?.kind === "pending" || feedback?.kind === "duplicate"}>
           {feedback?.kind === "pending" ? "Sending…" : "Get Course Details"}
         </button>
         <FormFeedback feedback={feedback} />
